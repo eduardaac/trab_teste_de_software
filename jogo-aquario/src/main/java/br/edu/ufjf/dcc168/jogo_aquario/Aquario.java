@@ -69,6 +69,22 @@ public class Aquario {
         return colunas;
     }
 
+    public int getReproducaoA() {
+        return reproducaoA;
+    }
+
+    public int getMortalidadeA() {
+        return mortalidadeA;
+    }
+
+    public int getReproducaoB() {
+        return reproducaoB;
+    }
+
+    public int getMortalidadeB() {
+        return mortalidadeB;
+    }
+
     public boolean coordenadaValida(int linha, int coluna) {
         return linha >= 0 && linha < linhas && coluna >= 0 && coluna < colunas;
     }

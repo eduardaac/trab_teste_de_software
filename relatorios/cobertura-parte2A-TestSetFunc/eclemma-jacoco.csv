@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+func,br.edu.ufjf.dcc168.jogo_aquario,Main,49,25,1,1,4,5,2,1,1,1
+func,br.edu.ufjf.dcc168.jogo_aquario,Aquario,33,679,7,93,9,119,9,61,3,17
+func,br.edu.ufjf.dcc168.jogo_aquario,PeixeA,0,46,0,0,0,17,0,8,0,8
+func,br.edu.ufjf.dcc168.jogo_aquario,Game,15,156,3,17,5,33,4,13,1,6
+func,br.edu.ufjf.dcc168.jogo_aquario,IPeixe,0,14,0,0,0,6,0,4,0,4
+func,br.edu.ufjf.dcc168.jogo_aquario,Tipo,0,15,0,0,0,2,0,1,0,1
+func,br.edu.ufjf.dcc168.jogo_aquario,Parametros,72,86,5,3,9,9,4,4,1,3
+func,br.edu.ufjf.dcc168.jogo_aquario,PeixeB,0,49,0,0,0,17,0,8,0,8

@@ -46,6 +46,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
+            <!-- Parte III: teste de mutação. Executar com: mvn test-compile org.pitest:pitest-maven:mutationCoverage -->
             <plugin>
                 <groupId>org.pitest</groupId>
                 <artifactId>pitest-maven</artifactId>
@@ -62,8 +63,19 @@
                         <param>br.edu.ufjf.dcc168.jogo_aquario.*</param>
                     </targetClasses>
                     <targetTests>
-                        <param>br.edu.ufjf.dcc168.jogo_aquario.*</param>
+                        <param>br.edu.ufjf.dcc168.jogo_aquario.TestSet*</param>
                     </targetTests>
+                    <!-- Full Mutation: todos os operadores de mutação do PITest -->
+                    <mutators>
+                        <mutator>ALL</mutator>
+                    </mutators>
+                    <outputFormats>
+                        <outputFormat>HTML</outputFormat>
+                        <outputFormat>XML</outputFormat>
+                        <outputFormat>CSV</outputFormat>
+                    </outputFormats>
+                    <timestampedReports>false</timestampedReports>
+                    <threads>4</threads>
                 </configuration>
             </plugin>
         </plugins>

@@ -1,0 +1,26 @@
+CLASS Aquario 438 420 95,9
+CLASS Game 59 59 100,0
+CLASS Main 7 7 100,0
+CLASS Parametros 42 40 95,2
+TOTAL 546 526 96,3
+MISSED
+  Aquario.distribuirPeixes var=i def=54 use=54 target=57
+  Aquario.distribuirPeixes var=j def=55 use=55 target=54
+  Aquario.distribuirPeixes var=k def=58 use=58 target=62
+  Aquario.distribuirPeixes var=k def=58 use=60 target=60
+  Aquario.contarPeixes var=i def=115 use=115 target=119
+  Aquario.contarPeixes var=j def=116 use=116 target=115
+  Aquario.iterar var=i def=123 use=123 target=134
+  Aquario.iterar var=j def=124 use=124 target=123
+  Aquario.iterar var=i def=134 use=134 target=138
+  Aquario.iterar var=j def=135 use=135 target=134
+  Aquario.adjacentes var=di def=195 use=195 target=202
+  Aquario.adjacentes var=di def=195 use=199 target=199
+  Aquario.adjacentes var=dj def=196 use=196 target=195
+  Aquario.adjacentes var=dj def=196 use=199 target=196
+  Aquario.toString var=i def=214 use=214 target=222
+  Aquario.toString var=j def=215 use=215 target=220
+  Aquario.toString var=j def=215 use=216 target=217
+  Aquario.toString var=j def=215 use=216 target=218
+  Parametros.converter var=k def=17 use=17 target=19
+  Parametros.ler var=k def=32 use=32 target=38

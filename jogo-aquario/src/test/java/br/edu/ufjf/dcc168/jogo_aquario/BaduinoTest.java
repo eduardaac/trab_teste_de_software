@@ -5,7 +5,7 @@ import org.junit.platform.suite.api.SelectClasses;
 import org.junit.runner.RunWith;
 
 @RunWith(JUnitPlatform.class)
-@SelectClasses({ TestSetFunc.class, TestSetEstr.class })
+@SelectClasses({ TestSetFunc.class, TestSetEstr.class, TestSetMut.class })
 public class BaduinoTest {
     private BaduinoTest() {
     }

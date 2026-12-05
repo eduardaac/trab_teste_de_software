@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Parametros.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">final</a> &gt; <a href="index.source.html" class="el_package">br.edu.ufjf.dcc168.jogo_aquario</a> &gt; <span class="el_source">Parametros.java</span></div><h1>Parametros.java</h1><pre class="source lang-java linenums">package br.edu.ufjf.dcc168.jogo_aquario;
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public final class Parametros {
+<span class="fc" id="L7">    public static final String[] NOMES = { &quot;M&quot;, &quot;N&quot;, &quot;X&quot;, &quot;Y&quot;, &quot;RA&quot;, &quot;MA&quot;, &quot;RB&quot;, &quot;MB&quot; };</span>
+
+    private Parametros() {
+    }
+
+    public static int[] converter(String[] valores) {
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        if (valores.length != NOMES.length)</span>
+<span class="fc" id="L14">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L15">                    &quot;São esperados &quot; + NOMES.length + &quot; parâmetros: &quot; + String.join(&quot; &quot;, NOMES) + &quot;.&quot;);</span>
+<span class="fc" id="L16">        int[] resultado = new int[NOMES.length];</span>
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        for (int k = 0; k &lt; NOMES.length; k++)</span>
+<span class="fc" id="L18">            resultado[k] = converterInteiro(NOMES[k], valores[k]);</span>
+<span class="fc" id="L19">        return resultado;</span>
+    }
+
+    public static int converterInteiro(String nome, String valor) {
+        try {
+<span class="fc" id="L24">            return Integer.parseInt(valor.trim());</span>
+<span class="fc" id="L25">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L26">            throw new IllegalArgumentException(nome + &quot; deve ser um número inteiro (informado: &quot; + valor + &quot;).&quot;);</span>
+        }
+    }
+
+    public static int[] ler(Scanner entrada, PrintStream saida) {
+<span class="fc" id="L31">        String[] valores = new String[NOMES.length];</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        for (int k = 0; k &lt; NOMES.length; k++) {</span>
+<span class="fc" id="L33">            saida.print(NOMES[k] + &quot;: &quot;);</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">            if (!entrada.hasNextLine())</span>
+<span class="fc" id="L35">                throw new IllegalArgumentException(&quot;Entrada incompleta: faltou o parâmetro &quot; + NOMES[k] + &quot;.&quot;);</span>
+<span class="fc" id="L36">            valores[k] = entrada.nextLine();</span>
+        }
+<span class="fc" id="L38">        return converter(valores);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

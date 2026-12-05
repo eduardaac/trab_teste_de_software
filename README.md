@@ -2,11 +2,17 @@
 
 Trabalho da disciplina **DCC168 — Teste de Software** (UFJF, 2026-3), com aplicação de Teste Funcional, Teste Estrutural e Teste Baseado em Defeitos sobre o Jogo do Aquário.
 
+Repositório: [github.com/eduardaac/trab_teste_de_software](https://github.com/eduardaac/trab_teste_de_software)
+
+```bash
+git clone https://github.com/eduardaac/trab_teste_de_software.git
+```
+
 | Parte | Conteúdo | Situação |
 |---|---|---|
 | I | Teste Funcional: classes de equivalência, valor limite e grafo causa-efeito | Entregue |
-| II | Implementação em Java, automação com JUnit e cobertura com EclEmma e Baduíno | Implementada |
-| III | Teste de mutação com PITest | Pendente |
+| II | Implementação em Java, automação com JUnit e cobertura com EclEmma e Baduíno | Concluída |
+| III | Teste de mutação com PITest (escore 88% → 99,7%; 100% sem os equivalentes) | Concluída |
 
 ## O jogo
 
@@ -54,9 +60,32 @@ jogo-aquario/
     │   └── Tipo.java
     └── test/java/br/edu/ufjf/dcc168/jogo_aquario/
         ├── TestSetFunc.java   CT01–CT19, casos funcionais da Parte I
-        ├── TestSetEstr.java   CTE01–CTE14, casos adicionados pela cobertura estrutural
+        ├── TestSetEstr.java   CTE01–CTE15, casos adicionados pela cobertura estrutural
+        ├── TestSetMut.java    CTM01–CTM19, casos adicionados pelo teste de mutação
         └── Cenario.java       montagem de cenários usada pelos testes
 ```
+
+```
+relatorios/
+├── Relatorio-ParteIII.md  resultados do teste de mutação (Parte III)
+├── pitest-parte3A/        relatório PITest com TestSet-Func + TestSet-Estr
+└── pitest-parte3B/        relatório PITest final, com TestSet-Mut
+```
+
+## Teste de mutação (Parte III)
+
+Na pasta `jogo-aquario/`, com todos os operadores de mutação (`ALL`):
+
+```bash
+mvn test-compile org.pitest:pitest-maven:mutationCoverage
+```
+
+O relatório é gerado em `jogo-aquario/target/pit-reports/index.html`. No Eclipse, use o plug-in Pitclipse (*Run As → PIT Mutation Test*) com *Preferences → Pitest → Mutators = All mutators*.
+
+| | Casos de teste | Mutantes | Mortos | Vivos | Escore |
+|---|---:|---:|---:|---:|---:|
+| III-A: TestSet-Func + TestSet-Estr | 34 | 589 | 518 | 71 | 88% |
+| III-B: + TestSet-Mut | 53 | 595 | 593 | 2 (equivalentes) | 99,7% |
 
 
 ## Tecnologias

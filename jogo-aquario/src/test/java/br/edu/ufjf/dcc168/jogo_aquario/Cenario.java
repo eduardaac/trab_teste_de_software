@@ -14,7 +14,11 @@ final class Cenario {
     }
 
     static Aquario montar(int ra, int ma, int rb, int mb, String... linhas) {
-        Aquario aquario = new Aquario(linhas.length, linhas[0].length(), ra, ma, rb, mb, new Random(SEMENTE));
+        return montarCom(new Random(SEMENTE), ra, ma, rb, mb, linhas);
+    }
+
+    static Aquario montarCom(Random random, int ra, int ma, int rb, int mb, String... linhas) {
+        Aquario aquario = new Aquario(linhas.length, linhas[0].length(), ra, ma, rb, mb, random);
         for (int i = 0; i < linhas.length; i++)
             for (int j = 0; j < linhas[i].length(); j++) {
                 char c = linhas[i].charAt(j);
@@ -29,6 +33,26 @@ final class Cenario {
     static void iterar(Aquario aquario, int vezes) {
         for (int k = 0; k < vezes; k++)
             aquario.iterar();
+    }
+
+    /**
+     * Gerador "aleatório" controlado: sempre escolhe a primeira opção (PRIMEIRA)
+     * ou a última (ULTIMA) entre as células possíveis.
+     */
+    static final class RandomFixo extends Random {
+        private static final long serialVersionUID = 1L;
+        static final int PRIMEIRA = 0;
+        static final int ULTIMA = -1;
+        private final int escolha;
+
+        RandomFixo(int escolha) {
+            this.escolha = escolha;
+        }
+
+        @Override
+        public int nextInt(int limite) {
+            return escolha == ULTIMA ? limite - 1 : escolha;
+        }
     }
 
     static Scanner entrada(String texto) {
